@@ -1,0 +1,11 @@
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\bin\Debug\net8.0\AGVisitor.Domain.deps.json
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\bin\Debug\net8.0\AGVisitor.Domain.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\bin\Debug\net8.0\AGVisitor.Domain.pdb
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\obj\Debug\net8.0\AGVisitor.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\obj\Debug\net8.0\AGVisitor.Domain.AssemblyInfoInputs.cache
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\obj\Debug\net8.0\AGVisitor.Domain.AssemblyInfo.cs
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\obj\Debug\net8.0\AGVisitor.Domain.csproj.CoreCompileInputs.cache
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\obj\Debug\net8.0\AGVisitor.Domain.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\obj\Debug\net8.0\refint\AGVisitor.Domain.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\obj\Debug\net8.0\AGVisitor.Domain.pdb
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Domain\obj\Debug\net8.0\ref\AGVisitor.Domain.dll

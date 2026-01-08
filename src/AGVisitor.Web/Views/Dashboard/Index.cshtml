@@ -1,0 +1,205 @@
+@model AGVisitor.Application.DTOs.DashboardSummaryDto
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+            <p class="mt-1 text-sm text-gray-500">Overview of your visitor and document management</p>
+        </div>
+        <a asp-controller="Visitors" asp-action="Create" 
+           class="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 transition-colors">
+            <i class="fas fa-plus mr-2"></i>
+            New Visitor
+        </a>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <!-- Today's Visitors -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-2xl">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-users text-blue-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Today's Visitors</dt>
+                            <dd class="text-2xl font-bold text-gray-900">@Model.TotalVisitorsToday</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Visitors -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-2xl">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-calendar-alt text-green-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">This Month</dt>
+                            <dd class="text-2xl font-bold text-gray-900">@Model.TotalVisitorsThisMonth</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Employees -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-2xl">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-user-tie text-purple-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Active Employees</dt>
+                            <dd class="text-2xl font-bold text-gray-900">@Model.ActiveEmployees</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expired Documents -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-2xl">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Expired Docs</dt>
+                            <dd class="text-2xl font-bold text-red-600">@Model.ExpiredDocuments</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expiring Soon -->
+        <div class="bg-white overflow-hidden shadow-lg rounded-2xl">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="ml-5 w-0 flex-1">
+                        <dl>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Expiring Soon</dt>
+                            <dd class="text-2xl font-bold text-yellow-600">@Model.ExpiringDocuments</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Visitors by Day -->
+        <div class="bg-white shadow-lg rounded-2xl p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                <i class="fas fa-chart-line text-primary-600 mr-2"></i>
+                Visitors (Last 7 Days)
+            </h3>
+            <div class="space-y-3">
+                @foreach (var point in Model.VisitorsByDay)
+                {
+                    var maxValue = Model.VisitorsByDay.Max(p => p.Value);
+                    var percentage = maxValue > 0 ? (point.Value * 100.0 / maxValue) : 0;
+                    <div class="flex items-center">
+                        <span class="w-16 text-sm text-gray-500">@point.Label</span>
+                        <div class="flex-1 mx-3">
+                            <div class="bg-gray-200 rounded-full h-4">
+                                <div class="bg-primary-600 h-4 rounded-full transition-all" style="width: @percentage%"></div>
+                            </div>
+                        </div>
+                        <span class="w-10 text-sm font-medium text-gray-900 text-right">@point.Value</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Documents by Type -->
+        <div class="bg-white shadow-lg rounded-2xl p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                <i class="fas fa-file-alt text-primary-600 mr-2"></i>
+                Documents by Type
+            </h3>
+            @if (Model.DocumentsByType.Any())
+            {
+                <div class="space-y-3">
+                    @foreach (var point in Model.DocumentsByType)
+                    {
+                        var maxValue = Model.DocumentsByType.Max(p => p.Value);
+                        var percentage = maxValue > 0 ? (point.Value * 100.0 / maxValue) : 0;
+                        <div class="flex items-center">
+                            <span class="w-32 text-sm text-gray-500 truncate">@point.Label</span>
+                            <div class="flex-1 mx-3">
+                                <div class="bg-gray-200 rounded-full h-4">
+                                    <div class="bg-green-500 h-4 rounded-full transition-all" style="width: @percentage%"></div>
+                                </div>
+                            </div>
+                            <span class="w-10 text-sm font-medium text-gray-900 text-right">@point.Value</span>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-gray-500 text-center py-8">No documents uploaded yet</p>
+            }
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-white shadow-lg rounded-2xl p-6">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+            <i class="fas fa-bolt text-primary-600 mr-2"></i>
+            Quick Actions
+        </h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a asp-controller="Visitors" asp-action="Create" 
+               class="flex flex-col items-center p-4 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors">
+                <i class="fas fa-user-plus text-2xl text-blue-600 mb-2"></i>
+                <span class="text-sm font-medium text-blue-900">New Visitor</span>
+            </a>
+            <a asp-controller="Visitors" asp-action="Today" 
+               class="flex flex-col items-center p-4 bg-green-50 rounded-xl hover:bg-green-100 transition-colors">
+                <i class="fas fa-clipboard-check text-2xl text-green-600 mb-2"></i>
+                <span class="text-sm font-medium text-green-900">Today's Check-ins</span>
+            </a>
+            <a asp-controller="Employees" asp-action="Index" 
+               class="flex flex-col items-center p-4 bg-purple-50 rounded-xl hover:bg-purple-100 transition-colors">
+                <i class="fas fa-users-cog text-2xl text-purple-600 mb-2"></i>
+                <span class="text-sm font-medium text-purple-900">Manage Employees</span>
+            </a>
+            <a href="/swagger" target="_blank"
+               class="flex flex-col items-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                <i class="fas fa-code text-2xl text-gray-600 mb-2"></i>
+                <span class="text-sm font-medium text-gray-900">API Docs</span>
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,143 @@
+@model AGVisitor.Application.Common.PaginatedList<AGVisitor.Application.DTOs.VisitorDto>
+@{
+    ViewData["Title"] = "All Visitors";
+}
+
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-wrap justify-between items-center gap-4">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Visitors</h1>
+            <p class="mt-1 text-sm text-gray-500">Complete visitor history</p>
+        </div>
+        <a asp-action="Create" 
+           class="inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 transition-colors">
+            <i class="fas fa-plus mr-2"></i>
+            New Visitor
+        </a>
+    </div>
+
+    <!-- Search/Filter -->
+    <div class="bg-white rounded-2xl shadow-lg p-4">
+        <form method="get" class="flex flex-wrap gap-4 items-end">
+            <div class="flex-1 min-w-[200px]">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Search</label>
+                <input type="text" name="search" value="@ViewBag.Search" placeholder="Name or company..." 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">From</label>
+                <input type="date" name="from" value="@(ViewBag.FromDate?.ToString("yyyy-MM-dd"))" 
+                       class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">To</label>
+                <input type="date" name="to" value="@(ViewBag.ToDate?.ToString("yyyy-MM-dd"))" 
+                       class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-primary-500 focus:border-primary-500" />
+            </div>
+            <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors">
+                <i class="fas fa-search mr-1"></i> Search
+            </button>
+        </form>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Visitor</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Host</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Visit Date</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                @foreach (var visitor in Model.Items)
+                {
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center text-primary-600 font-semibold">
+                                    @visitor.FullName.Substring(0, 1).ToUpper()
+                                </div>
+                                <div class="ml-3">
+                                    <div class="text-sm font-medium text-gray-900">
+                                        @visitor.FullName
+                                        @if (visitor.IsAnonymized)
+                                        {
+                                            <span class="ml-1 text-xs text-gray-400">(Anonymized)</span>
+                                        }
+                                    </div>
+                                    <div class="text-sm text-gray-500">@(visitor.VisitorCompany ?? "-")</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            @(visitor.HostEmployeeName ?? "N/A")
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            @visitor.VisitDate.ToString("dd MMM yyyy HH:mm")
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            @if (visitor.CheckOutTime.HasValue)
+                            {
+                                <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">
+                                    Completed
+                                </span>
+                            }
+                            else if (visitor.CheckInTime.HasValue)
+                            {
+                                <span class="px-2 py-1 bg-green-100 text-green-600 text-xs font-medium rounded-full">
+                                    On-site
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="px-2 py-1 bg-yellow-100 text-yellow-600 text-xs font-medium rounded-full">
+                                    Pending
+                                </span>
+                            }
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <a asp-action="Details" asp-route-id="@visitor.Id" class="text-primary-600 hover:text-primary-900 mr-3">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            @if (!visitor.IsAnonymized)
+                            {
+                                <a asp-action="Edit" asp-route-id="@visitor.Id" class="text-yellow-600 hover:text-yellow-900 mr-3">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <!-- Pagination -->
+        @if (Model.TotalPages > 1)
+        {
+            <div class="bg-gray-50 px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+                <div class="text-sm text-gray-700">
+                    Showing <span class="font-medium">@((Model.PageNumber - 1) * Model.PageSize + 1)</span> to 
+                    <span class="font-medium">@Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount)</span> of 
+                    <span class="font-medium">@Model.TotalCount</span> results
+                </div>
+                <div class="flex gap-2">
+                    @if (Model.HasPreviousPage)
+                    {
+                        <a href="?pageNumber=@(Model.PageNumber - 1)&search=@ViewBag.Search" 
+                           class="px-3 py-1 bg-white border border-gray-300 rounded-md text-sm hover:bg-gray-50">Previous</a>
+                    }
+                    @if (Model.HasNextPage)
+                    {
+                        <a href="?pageNumber=@(Model.PageNumber + 1)&search=@ViewBag.Search" 
+                           class="px-3 py-1 bg-white border border-gray-300 rounded-md text-sm hover:bg-gray-50">Next</a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

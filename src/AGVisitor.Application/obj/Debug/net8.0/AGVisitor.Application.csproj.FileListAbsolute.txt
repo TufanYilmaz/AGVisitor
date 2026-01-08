@@ -1,0 +1,15 @@
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\bin\Debug\net8.0\AGVisitor.Application.deps.json
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\bin\Debug\net8.0\AGVisitor.Application.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\bin\Debug\net8.0\AGVisitor.Application.pdb
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\bin\Debug\net8.0\AGVisitor.Domain.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\bin\Debug\net8.0\AGVisitor.Domain.pdb
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisitor.Application.csproj.AssemblyReference.cache
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisitor.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisitor.Application.AssemblyInfoInputs.cache
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisitor.Application.AssemblyInfo.cs
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisitor.Application.csproj.CoreCompileInputs.cache
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisito.CC39B232.Up2Date
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisitor.Application.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\refint\AGVisitor.Application.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisitor.Application.pdb
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\ref\AGVisitor.Application.dll
