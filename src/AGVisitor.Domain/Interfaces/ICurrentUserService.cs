@@ -27,6 +27,11 @@ public interface ICurrentUserService
     Guid? TenantId { get; }
     
     /// <summary>
+    /// Gets the current user's employee ID.
+    /// </summary>
+    Guid? EmployeeId { get; }
+    
+    /// <summary>
     /// Gets the current user's role.
     /// </summary>
     string? Role { get; }

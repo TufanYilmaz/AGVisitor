@@ -21,3 +21,4 @@ C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Infrastructure\obj\Debug\net8.0\ref
 C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Infrastructure\obj\Debug\net8.0\AGVisitor.Infrastructure.pdb
 C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Infrastructure\obj\Debug\net8.0\AGVisitor.Infrastructure.genruntimeconfig.cache
 C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Infrastructure\obj\Debug\net8.0\ref\AGVisitor.Infrastructure.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Infrastructure\obj\Debug\net8.0\AGVisitor.Infrastructure.sourcelink.json

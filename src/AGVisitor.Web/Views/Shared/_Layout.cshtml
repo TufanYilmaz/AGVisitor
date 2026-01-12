@@ -50,18 +50,21 @@
                                        class="text-white hover:bg-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
                                         <i class="fas fa-chart-line mr-1"></i> Dashboard
                                     </a>
-                                    <a asp-controller="Visitors" asp-action="Today" 
-                                       class="text-white hover:bg-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                                        <i class="fas fa-users mr-1"></i> Today's Visitors
-                                    </a>
                                     <a asp-controller="Visitors" asp-action="Index" 
                                        class="text-white hover:bg-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                                        <i class="fas fa-history mr-1"></i> All Visitors
+                                        <i class="fas fa-users mr-1"></i> Visitors
                                     </a>
-                                    <a asp-controller="Employees" asp-action="Index" 
+                                    <a asp-controller="Documents" asp-action="Index" 
                                        class="text-white hover:bg-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                                        <i class="fas fa-user-tie mr-1"></i> Employees
+                                        <i class="fas fa-file-alt mr-1"></i> Documents
                                     </a>
+                                    @if (User.IsInRole("PortalAdmin") || User.IsInRole("CompanyAdmin"))
+                                    {
+                                        <a asp-controller="Employees" asp-action="Index" 
+                                           class="text-white hover:bg-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                                            <i class="fas fa-user-tie mr-1"></i> Employees
+                                        </a>
+                                    }
                                     @if (User.IsInRole("PortalAdmin"))
                                     {
                                         <a asp-controller="Companies" asp-action="Index" 

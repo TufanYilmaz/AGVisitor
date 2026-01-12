@@ -1,6 +1,8 @@
 using AGVisitor.Application.Common;
 using AGVisitor.Application.DTOs;
 using AGVisitor.Application.Interfaces;
+using AGVisitor.Domain.Interfaces;
+using AGVisitor.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,18 +11,29 @@ namespace AGVisitor.Application.Features.Visitors.Queries;
 public class GetVisitorsQueryHandler : IRequestHandler<GetVisitorsQuery, PaginatedList<VisitorDto>>
 {
     private readonly IApplicationDbContext _context;
+    private readonly ICurrentUserService _currentUser;
 
-    public GetVisitorsQueryHandler(IApplicationDbContext context)
+    public GetVisitorsQueryHandler(IApplicationDbContext context, ICurrentUserService currentUser)
     {
         _context = context;
+        _currentUser = currentUser;
     }
 
     public async Task<PaginatedList<VisitorDto>> Handle(GetVisitorsQuery request, CancellationToken cancellationToken)
     {
+        var role = _currentUser.Role;
+        var employeeId = _currentUser.EmployeeId;
+
         var query = _context.Visitors
             .Include(v => v.HostEmployee)
             .Where(v => !v.IsDeleted)
             .AsQueryable();
+
+        // Role-based filtering
+        if (role == UserRole.CompanyEmployee.ToString() && employeeId.HasValue)
+        {
+            query = query.Where(v => v.HostEmployeeId == employeeId.Value);
+        }
 
         if (!string.IsNullOrWhiteSpace(request.SearchTerm))
         {
@@ -70,17 +83,29 @@ public class GetVisitorsQueryHandler : IRequestHandler<GetVisitorsQuery, Paginat
 public class GetVisitorByIdQueryHandler : IRequestHandler<GetVisitorByIdQuery, VisitorDto?>
 {
     private readonly IApplicationDbContext _context;
+    private readonly ICurrentUserService _currentUser;
 
-    public GetVisitorByIdQueryHandler(IApplicationDbContext context)
+    public GetVisitorByIdQueryHandler(IApplicationDbContext context, ICurrentUserService currentUser)
     {
         _context = context;
+        _currentUser = currentUser;
     }
 
     public async Task<VisitorDto?> Handle(GetVisitorByIdQuery request, CancellationToken cancellationToken)
     {
-        return await _context.Visitors
+        var role = _currentUser.Role;
+        var employeeId = _currentUser.EmployeeId;
+
+        var query = _context.Visitors
             .Include(v => v.HostEmployee)
-            .Where(v => v.Id == request.Id && !v.IsDeleted)
+            .Where(v => v.Id == request.Id && !v.IsDeleted);
+
+        if (role == UserRole.CompanyEmployee.ToString() && employeeId.HasValue)
+        {
+            query = query.Where(v => v.HostEmployeeId == employeeId.Value);
+        }
+
+        return await query
             .Select(v => new VisitorDto(
                 v.Id,
                 v.FullName,
@@ -104,20 +129,31 @@ public class GetVisitorByIdQueryHandler : IRequestHandler<GetVisitorByIdQuery, V
 public class GetTodaysVisitorsQueryHandler : IRequestHandler<GetTodaysVisitorsQuery, List<VisitorDto>>
 {
     private readonly IApplicationDbContext _context;
+    private readonly ICurrentUserService _currentUser;
 
-    public GetTodaysVisitorsQueryHandler(IApplicationDbContext context)
+    public GetTodaysVisitorsQueryHandler(IApplicationDbContext context, ICurrentUserService currentUser)
     {
         _context = context;
+        _currentUser = currentUser;
     }
 
     public async Task<List<VisitorDto>> Handle(GetTodaysVisitorsQuery request, CancellationToken cancellationToken)
     {
         var today = DateTime.UtcNow.Date;
         var tomorrow = today.AddDays(1);
+        var role = _currentUser.Role;
+        var employeeId = _currentUser.EmployeeId;
 
-        return await _context.Visitors
+        var query = _context.Visitors
             .Include(v => v.HostEmployee)
-            .Where(v => !v.IsDeleted && v.VisitDate >= today && v.VisitDate < tomorrow)
+            .Where(v => !v.IsDeleted && v.VisitDate >= today && v.VisitDate < tomorrow);
+
+        if (role == UserRole.CompanyEmployee.ToString() && employeeId.HasValue)
+        {
+            query = query.Where(v => v.HostEmployeeId == employeeId.Value);
+        }
+
+        return await query
             .OrderBy(v => v.VisitDate)
             .Select(v => new VisitorDto(
                 v.Id,

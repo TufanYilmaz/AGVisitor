@@ -166,3 +166,4 @@ C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Web\bin\Debug\net8.0\AGVisitor.Web.
 C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Web\obj\Debug\net8.0\AGVisito.A20AC523.Up2Date
 C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Web\obj\Debug\net8.0\AGVisitor.Web.genruntimeconfig.cache
 C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Web\obj\Debug\net8.0\ref\AGVisitor.Web.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Web\obj\Debug\net8.0\AGVisitor.Web.sourcelink.json

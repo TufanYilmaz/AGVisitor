@@ -1,0 +1,124 @@
+@using AGVisitor.Domain.Enums
+@model AGVisitor.Application.Features.Documents.Commands.UploadDocumentCommand
+@{
+    ViewData["Title"] = "Upload Document";
+}
+
+<div class="max-w-3xl mx-auto">
+    <div class="bg-white shadow-2xl rounded-3xl overflow-hidden border border-gray-100">
+        <div class="bg-gradient-to-r from-primary-600 to-primary-800 px-8 py-10 text-white">
+            <h1 class="text-3xl font-bold">Upload Document</h1>
+            <p class="mt-2 text-primary-100 opacity-90">Store and manage compliance certifications</p>
+        </div>
+
+        <form asp-action="Upload" method="post" enctype="multipart/form-data" class="p-8 space-y-6">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="bg-red-50 text-red-600 p-4 rounded-xl text-sm mb-4"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Employee Selection -->
+                <div class="space-y-2">
+                    <label asp-for="EmployeeId" class="block text-sm font-semibold text-gray-700">Employee</label>
+                    @if (ViewBag.EmployeeId != null)
+                    {
+                        <input type="hidden" name="EmployeeId" value="@ViewBag.EmployeeId" />
+                        <div class="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-600">
+                            @ViewBag.EmployeeName
+                        </div>
+                    }
+                    else
+                    {
+                        <select asp-for="EmployeeId" asp-items="ViewBag.Employees" class="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all sm:text-sm">
+                            <option value="">Select Employee</option>
+                        </select>
+                    }
+                    <span asp-validation-for="EmployeeId" class="text-xs text-red-500"></span>
+                </div>
+
+                <!-- Document Type -->
+                <div class="space-y-2">
+                    <label asp-for="DocumentType" class="block text-sm font-semibold text-gray-700">Document Type</label>
+                    <select asp-for="DocumentType" asp-items="ViewBag.DocumentTypes" class="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all sm:text-sm">
+                        <option value="">Select Type</option>
+                    </select>
+                    <span asp-validation-for="DocumentType" class="text-xs text-red-500"></span>
+                </div>
+
+                <!-- Title -->
+                <div class="col-span-1 md:col-span-2 space-y-2">
+                    <label asp-for="Title" class="block text-sm font-semibold text-gray-700">Document Title</label>
+                    <input asp-for="Title" class="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all sm:text-sm" placeholder="e.g. Health & Safety Cert 2024" />
+                    <span asp-validation-for="Title" class="text-xs text-red-500"></span>
+                </div>
+
+                <!-- Dates -->
+                <div class="space-y-2">
+                    <label asp-for="ValidFrom" class="block text-sm font-semibold text-gray-700">Valid From</label>
+                    <input asp-for="ValidFrom" type="date" class="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all sm:text-sm" />
+                </div>
+
+                <div class="space-y-2">
+                    <label asp-for="ValidUntil" class="block text-sm font-semibold text-gray-700">Valid Until</label>
+                    <input asp-for="ValidUntil" type="date" class="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all sm:text-sm" />
+                </div>
+
+                <!-- File Upload -->
+                <div class="col-span-1 md:col-span-2 space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700">File</label>
+                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-2xl hover:border-primary-500 transition-colors bg-gray-50 group">
+                        <div class="space-y-1 text-center">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 group-hover:text-primary-500 mb-3 transition-colors"></i>
+                            <div class="flex text-sm text-gray-600">
+                                <label for="file-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-primary-600 hover:text-primary-500 focus-within:outline-none">
+                                    <span>Upload a file</span>
+                                    <input id="file-upload" name="file" type="file" class="sr-only" required>
+                                </label>
+                                <p class="pl-1">or drag and drop</p>
+                            </div>
+                            <p class="text-xs text-gray-500">PDF, PNG, JPG up to 10MB</p>
+                            <div id="file-name" class="mt-2 text-sm font-medium text-primary-700 italic hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="col-span-1 md:col-span-2 space-y-2">
+                    <label asp-for="Notes" class="block text-sm font-semibold text-gray-700">Notes (Optional)</label>
+                    <textarea asp-for="Notes" rows="3" class="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all sm:text-sm" placeholder="Additional details..."></textarea>
+                </div>
+
+                <!-- OCR Option -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input asp-for="ExtractDatesWithOcr" type="checkbox" class="focus:ring-primary-500 h-4 w-4 text-primary-600 border-gray-300 rounded">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label asp-for="ExtractDatesWithOcr" class="font-medium text-gray-700">Extract dates with OCR</label>
+                            <p class="text-gray-500">Enable AI-powered date extraction from the document.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-gray-100 flex justify-end gap-4">
+                <a asp-action="Index" class="px-6 py-3 border border-gray-300 rounded-xl text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-all">Cancel</a>
+                <button type="submit" class="px-8 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-sm font-bold shadow-lg shadow-primary-200 transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                    Upload & Save
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('file-upload').addEventListener('change', function(e) {
+            var fileName = e.target.files[0].name;
+            var fileNameDisplay = document.getElementById('file-name');
+            fileNameDisplay.textContent = "Selected: " + fileName;
+            fileNameDisplay.classList.remove('hidden');
+        });
+    </script>
+}

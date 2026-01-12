@@ -49,6 +49,12 @@ public class JwtService : IJwtService
             claims.Add(new Claim("TenantId", user.TenantId.Value.ToString()));
         }
 
+        // Add EmployeeId claim
+        if (user.Employee != null)
+        {
+            claims.Add(new Claim("EmployeeId", user.Employee.Id.ToString()));
+        }
+
         var token = new JwtSecurityToken(
             issuer: issuer,
             audience: audience,

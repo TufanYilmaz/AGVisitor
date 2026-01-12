@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AGVisitor.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7e7e5d0412da8e40e5297a1b82a7e53a52f7ba99")]
 [assembly: System.Reflection.AssemblyProductAttribute("AGVisitor.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AGVisitor.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

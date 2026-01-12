@@ -30,6 +30,7 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, LoginResponseDt
         var user = await _context.Users
             .IgnoreQueryFilters()
             .Include(u => u.Company)
+            .Include(u => u.Employee)
             .FirstOrDefaultAsync(u => u.Email.ToLower() == request.Email.ToLower() && !u.IsDeleted, cancellationToken);
 
         if (user == null || !user.IsActive)

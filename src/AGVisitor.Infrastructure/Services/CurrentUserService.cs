@@ -30,6 +30,15 @@ public class CurrentUserService : ICurrentUserService
             return Guid.TryParse(tenantClaim, out var tenantId) ? tenantId : null;
         }
     }
+
+    public Guid? EmployeeId
+    {
+        get
+        {
+            var employeeClaim = _httpContextAccessor.HttpContext?.User?.FindFirstValue("EmployeeId");
+            return Guid.TryParse(employeeClaim, out var employeeId) ? employeeId : null;
+        }
+    }
     
     public string? Role => _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.Role);
     

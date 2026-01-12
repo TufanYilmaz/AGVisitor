@@ -13,3 +13,4 @@ C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisi
 C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\refint\AGVisitor.Application.dll
 C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisitor.Application.pdb
 C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\ref\AGVisitor.Application.dll
+C:\Tufan\Antigravity\AGVisitor\src\AGVisitor.Application\obj\Debug\net8.0\AGVisitor.Application.sourcelink.json
